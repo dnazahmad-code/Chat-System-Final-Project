@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        #company-name {
+            background: #276221;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 0;
+        }
+
+        #main-container {
+            display: flex;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            flex: 1;
+            background: #e8f5e9;
+            border-right: 1px solid #cce7c9;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            min-width: 150px;
+            max-width: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        #user-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        #user-list li {
+            padding: 10px;
+            background: white;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            border-left: 4px solid #276221;
+            font-weight: bold;
+            color: #276221;
+        }
+
+        #chat-area {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        #messages {
+            list-style: none;
+            padding: 0;
+        }
+
+        #messages li {
+            padding: 10px 15px;
+            margin-bottom: 12px;
+            background: #f1f1f1;
+            border-radius: 15px;
+            width: fit-content;
+            max-width: 80%;
+        }
+
+        #messages li.system-message {
+            background: none;
+            width: 100;
+            max-width: 100%;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin: 10px 0;
+            padding: 0;
+            list-style: none;
+            border: none;
+        }
+
+        .system-message {
+            list-style: none;
+            text-align: center;
+            font-size: 12px;
+            color: gray;
+            margin: 5px 0;
+            background: none;
+            border: none;
+        }
+
+        #input-area {
+            display: flex;
+            gap: 10px;
+            background: #cce7c9;
+            padding: 15px;
+            align-items: center;
+            border-top: 2px solid #276221;
+        }
+
+        #username {
+            width: 20%;
+        }
+
+        #message {
+            flex: 1;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            cursor: pointer;
+            background-color: #276221;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #1e4d1a;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!--COMPANY NAME: TOP-->
+    <div id="company-name">
+        <h1>TechCom Solutions Chat System 💬</h1>
+    </div>
+
+    <div id="main-container">
+        <!--DISPLAY CHAT-->
+        <div id="sidebar">
+            <h3>🟢 Online Users</h3>
+            <ul id="user-list"></ul>
+        </div>
+
+        <div id="chat-area">
+            <ul id="messages"></ul>
+        </div>
+    </div>
+
+    <!--INPUT USERNAME & MESSAGES-->
+    <div id="input-area">
+        <input type="text" id="username" placeholder="Enter Username">
+        <textarea id="message" placeholder="Enter message..." rows="1"></textarea>
+        <button id="send-button">SEND</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+
+</body>
+</html>
